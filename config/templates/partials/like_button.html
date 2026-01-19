@@ -1,0 +1,7 @@
+<button
+  hx-post="{% url 'like-post' post.id %}"
+  hx-swap="outerHTML"
+  class="text-red-500 font-semibold"
+>
+  ❤️ {{ post.likes }}
+</button>

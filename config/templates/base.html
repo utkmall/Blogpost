@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Blog{% endblock %}</title>
+
+  <!-- CSRF token for HTMX -->
+  <meta name="csrf-token" content="{{ csrf_token }}">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- HTMX -->
+  <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+
+  <!-- Alpine.js -->
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+
+<body class="bg-gray-100 text-gray-900 min-h-screen">
+
+  <!-- Top Navbar -->
+  <div class="bg-white shadow mb-6">
+    <div class="max-w-3xl mx-auto p-4 flex justify-end items-center">
+
+      {% if user.is_authenticated %}
+        <span class="mr-4 text-gray-700">
+          Hello {{ user.username }}
+        </span>
+
+        <a
+          href="{% url 'logout' %}"
+          class="text-red-600 hover:underline"
+        >
+          Logout
+        </a>
+      {% else %}
+        <a
+          href="{% url 'login' %}"
+          class="text-blue-600 hover:underline"
+        >
+          Login
+        </a>
+      {% endif %}
+
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-3xl mx-auto p-6">
+    {% block content %}{% endblock %}
+  </div>
+
+  <!-- HTMX CSRF Configuration -->
+  <script>
+    document.body.addEventListener('htmx:configRequest', function (event) {
+      event.detail.headers['X-CSRFToken'] =
+        document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+    });
+  </script>
+
+</body>
+</html>

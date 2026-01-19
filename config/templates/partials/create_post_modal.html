@@ -1,0 +1,47 @@
+<div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+  <div class="bg-white p-6 rounded-lg w-full max-w-lg">
+
+    <h2 class="text-xl font-semibold mb-4">Create Post</h2>
+
+    <form
+      hx-post="{% url 'create-post' %}"
+      hx-target="#post-list"
+      hx-swap="innerHTML"
+    >
+      {% csrf_token %}
+
+      <input
+        type="text"
+        name="title"
+        placeholder="Title"
+        required
+        class="w-full border p-2 mb-3 rounded"
+      >
+
+      <textarea
+        name="content"
+        placeholder="Write your post..."
+        required
+        class="w-full border p-2 mb-3 rounded h-32"
+      ></textarea>
+
+      <div class="flex justify-end gap-2">
+        <button
+          type="button"
+          onclick="document.getElementById('modal').innerHTML=''"
+          class="px-4 py-2 border rounded"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="bg-blue-600 text-white px-4 py-2 rounded"
+        >
+          Post
+        </button>
+      </div>
+    </form>
+
+  </div>
+</div>

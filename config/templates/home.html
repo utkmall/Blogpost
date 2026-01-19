@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Blog Feed{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="flex items-center justify-between mb-10">
+  <h1 class="text-3xl font-bold text-gray-900">
+    📰 Blog Feed
+  </h1>
+</div>
+
+<!-- Modal container (HTMX injects create-post modal here) -->
+<div id="modal"></div>
+
+<!-- Blog Posts -->
+<div id="post-list">
+  {% include "partials/post_list.html" %}
+</div>
+
+<!-- Floating New Post Button -->
+<button
+  hx-get="{% url 'create-post' %}"
+  hx-target="#modal"
+  hx-swap="innerHTML"
+  title="Create new post"
+  class="fixed bottom-8 right-8 bg-blue-600 text-white 
+         w-14 h-14 rounded-full shadow-lg
+         flex items-center justify-center
+         text-3xl font-light
+         hover:bg-blue-700 hover:scale-105
+         transition-all duration-200"
+>
+  +
+</button>
+
+{% endblock %}

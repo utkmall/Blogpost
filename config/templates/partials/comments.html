@@ -1,0 +1,43 @@
+<div class="space-y-4">
+
+  {% for comment in comments %}
+  <div class="bg-gray-50 p-3 rounded-lg">
+    <p class="text-sm">
+      <span class="font-medium">{{ comment.author.username }}</span>
+      <span class="text-gray-500 text-xs">
+        · {{ comment.created_at|date:"M d, H:i" }}
+      </span>
+    </p>
+    <p class="text-gray-700 mt-1">
+      {{ comment.text }}
+    </p>
+  </div>
+  {% empty %}
+  <p class="text-sm text-gray-500">No comments yet.</p>
+  {% endfor %}
+
+  <!-- Add comment -->
+  <form
+    hx-post="{% url 'add-comment' post.id %}"
+    hx-target="#comments-{{ post.id }}"
+    hx-swap="innerHTML"
+    class="flex gap-2 mt-4"
+  >
+    {% csrf_token %}
+    <input
+      type="text"
+      name="text"
+      required
+      placeholder="Write a comment..."
+      class="flex-1 border rounded-lg px-3 py-2 text-sm
+             focus:outline-none focus:ring-2 focus:ring-blue-500"
+    >
+    <button
+      type="submit"
+      class="bg-blue-600 text-white px-4 rounded-lg text-sm hover:bg-blue-700"
+    >
+      Send
+    </button>
+  </form>
+
+</div>

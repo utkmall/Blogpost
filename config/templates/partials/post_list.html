@@ -1,0 +1,51 @@
+<div id="post-list" class="space-y-8">
+
+  {% for post in posts %}
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 
+              hover:shadow-md transition">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-3">
+      <div>
+        <h2 class="text-xl font-semibold text-gray-900">
+          {{ post.title }}
+        </h2>
+        <p class="text-sm text-gray-500">
+          by <span class="font-medium">{{ post.author.username }}</span>
+          · {{ post.created_at|date:"M d, Y" }}
+        </p>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <p class="text-gray-700 leading-relaxed mt-4">
+      {{ post.content }}
+    </p>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-6 mt-6 text-sm">
+
+      <!-- Like -->
+      <div>
+        {% include "partials/like_button.html" %}
+      </div>
+
+      <!-- Comment toggle -->
+      <button
+        hx-get="{% url 'load-comments' post.id %}"
+        hx-target="#comments-{{ post.id }}"
+        hx-swap="innerHTML"
+        class="text-gray-500 hover:text-blue-600 transition"
+      >
+        💬 Comments
+      </button>
+
+    </div>
+
+    <!-- Comments -->
+    <div id="comments-{{ post.id }}" class="mt-4"></div>
+
+  </div>
+  {% endfor %}
+
+</div>
